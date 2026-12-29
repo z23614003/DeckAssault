@@ -1,0 +1,215 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#082638"><link rel="icon" href="data:,"><title>甲板突击　/　WAKE 03 ・ V21　云港大厦</title>
+<style>*{margin:0}body{background:#102539;color:white;font:16px system-ui;overflow:hidden;user-select:none}canvas{position:absolute;inset:0;width:100%;height:100%}#load{position:absolute;top:48%;width:100%;text-align:center;letter-spacing:5px;color:#c7f5ff}</style><style>#options{position:fixed;inset:0;z-index:5;overflow:auto;background:#041828a8;backdrop-filter:blur(8px);color:#faf8ff;font:700 clamp(14px,2vh,18px) "Microsoft YaHei UI",sans-serif;color-scheme:dark;--lemon:#ffe134;--night:#092338}
+#options *{box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){
+ #options:not([hidden]){animation:optionsEnter .157s ease-out both}
+ #options main article{animation:tabEnter .196s cubic-bezier(.18,.75,.24,1.17) both}
+ #options main aside{animation:tabEnter .209s .027s cubic-bezier(.18,.75,.24,1.17) both}
+}
+@keyframes optionsEnter{from{opacity:0}}
+@keyframes tabEnter{from{opacity:0;transform:translateY(13px) scale(.988)}}
+.optBody{width:min(91vw,1250px);margin:auto;min-height:100%;display:flex;flex-direction:column;padding:5vh 0 4vh}
+#options header,#options footer,#options nav,.optRow,.optRow>div,.lensBox{display:flex;align-items:center;justify-content:space-between}
+#options h1{font-size:clamp(34px,5.6vh,68px);letter-spacing:.02em;font-weight:1000;paint-order:stroke fill;-webkit-text-stroke:.14em #161322;text-shadow:0 .1em #161322;transform:rotate(-2deg)}
+#options h1:before{content:'';display:inline-block;width:.3em;height:.8em;margin-right:.3em;background:var(--lemon);border-radius:1em;transform:skew(-12deg);box-shadow:.15em 0 #0bcdc2}
+#options small{font-size:.96em;background:#1a172aed;border-radius:30px;padding:.55em 1.1em}
+#options small:before{content:'';display:inline-block;width:.55em;height:.55em;background:var(--lemon);border-radius:50%;margin-right:.6em}
+#options nav{justify-content:flex-start;gap:.55em;margin:2.5vh 0}
+#options button{cursor:pointer;color:inherit;border:1px solid #ffffff1a;background:#1d4c63;padding:.59em 1.3em;font:inherit;border-radius:.72em;transition:background .12s,transform .12s,box-shadow .12s}
+#options nav button{min-width:9em;font-size:1.14em;background:#0f344be8;box-shadow:0 3px #131020}
+#options button[aria-pressed=true],#options #backOpt{background:var(--lemon);color:var(--night);border-color:#ffef72}
+#options button:hover,#options button:focus-visible{outline:2px solid #fff;outline-offset:2px;transform:translateY(-1px);z-index:1}
+#options button:active{transform:translateY(2px)}
+#options main{display:grid;grid-template-columns:1.8fr 1fr;gap:1.45vw;align-items:start;margin-bottom:2vh}
+#options article,#options aside{background:linear-gradient(130deg,#103c52fb,#062538fa);padding:1.35em;box-shadow:0 8px 16px #120b263d;border:1px solid #ffffff2e;border-radius:1.3em}
+.optRow{min-height:clamp(40px,5.85vh,72px);background:#ffffff06;padding:.36em .85em;border-radius:10px;margin-bottom:.22em}
+.optRow:nth-child(even){background:#100d2144}
+.optRow:hover{background:#554c6b69}
+.optRow>div{width:59%;gap:.56em}
+#options .optRow button{flex:1;padding:.37em .3em}
+.optRow.na{opacity:.4;pointer-events:none}
+#options button.swatch{border:2px solid #12101d66;height:1.75em;max-width:2.2em;background:var(--swatch);border-radius:50%}
+#options button.swatch[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}
+#options input{cursor:pointer;min-width:0;accent-color:var(--lemon)}
+#options input[type=color]{width:3em;height:2.1em;border:1px solid #ffffff40;border-radius:8px;background:#1a1429}
+#options input[type=range]{flex:1}
+#options input[type=number]{cursor:text;font:inherit;color:#fff;width:5.2em;text-align:center;border:1px solid #ffffff40;padding:.23em 0;background:#14101f;border-radius:.5em;user-select:text}
+#options h3{font-size:1.26em;color:white}
+#options strong{display:block;font:900 2.55em Arial;margin:.42em 0 .1em;color:var(--lemon)}
+#options p,#options em{font-size:.93em;margin-top:1.15em;line-height:1.7;font-weight:500;color:#dfddef}
+#options em{display:block;color:#acdcff;font-style:normal}
+#options canvas{position:static;display:block;height:auto;border-radius:10px}
+#aimPreview{width:100%;aspect-ratio:1.8;margin:1em 0 .5em}
+#lens{width:43%;background:#100d1e}
+.lensBox{justify-content:flex-start;gap:1.2em;color:#ded6ec;font-size:.9em}
+#options footer{margin-top:auto;padding-top:1vh}
+#options #backOpt{font-size:1.12em;box-shadow:0 4px var(--night);min-width:10em}
+#options #resetOpt{background:#1a162a}
+#listen{display:grid;grid-template-columns:repeat(4,1fr);gap:.55em;margin-top:1em}
+#options #listen button{padding:.69em .43em;font-size:.96em;line-height:1.35}
+#options #listen button:active{color:var(--lemon)}
+#options .credit{line-height:1.6;font-size:.84em;color:#d1cce1}
+.credit a{color:#b4ddff}
+#options[data-pane="2"] main{grid-template-columns:1fr 1.29fr}
+#options[data-pane="2"] .optRow>div{width:54%}
+@media(max-width:1100px){.optBody{width:95vw}.optRow{padding:.3em .5em}#options article,#options aside{padding:.85em}#listen{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:810px){#options main,#options[data-pane="2"] main{grid-template-columns:1fr}#options nav button{min-width:0;flex:1}.optRow>div{width:62%}#options aside{max-width:580px}#options nav button{padding:.53em .3em}}
+@media(max-height:740px){#options nav{margin:1.6vh 0}#options aside,#options article{padding:.9em}.optRow{min-height:36px}.optBody{padding-top:2.6vh}}
+
+</style>
+<canvas id="game"></canvas><canvas id="hud"></canvas><div id="load"><b><i>甲板</i>突击</b><strong>DECK ASSAULT</strong><span id="progress">正在准备云港大厦</span><div class="loadTrack"><div></div></div></div>
+<style>
+#load{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(#ffffff0c 1.3px,transparent 1.7px) 0 0/13px 13px,radial-gradient(ellipse at 56% 45%,#12668c,#09283a 65%,#051d2b);z-index:6}
+#load b{font:italic 1000 clamp(42px,9.7vw,116px)/1.1 "Microsoft YaHei UI",sans-serif;letter-spacing:1px;color:white;transform:rotate(-3deg);paint-order:stroke fill;-webkit-text-stroke:.13em #140d22;text-shadow:0 .085em #140d22}#load i{color:#ffe134}
+#load strong{font:900 18px Arial;letter-spacing:2px;background:#008c98;border-radius:12px;border:4px solid #130d22;transform:translateY(-16px) rotate(-3deg);color:white;padding:.3em 1.2em}
+#load span{color:#fff;font-size:15px}
+#load .loadTrack{display:block;width:min(55vw,480px);height:19px;box-shadow:0 0 0 3px white,0 0 0 7px #04192c;margin-top:4px;border-radius:12px;background:#061928;overflow:hidden}
+.loadTrack div{width:var(--progress,0%);height:100%;border-radius:12px;background:repeating-linear-gradient(120deg,#ffe142 0 12px,#ffb829 12px 24px);animation:stripeLoad .73s linear infinite;transition:width .135s ease-out}
+@keyframes stripeLoad{to{background-position:27.713px 0}}
+@media(prefers-reduced-motion:no-preference){#load b{animation:brandLoad .32s cubic-bezier(.18,.88,.24,1.29) both}#load strong{animation:tagLoad .3s .04s cubic-bezier(.14,.9,.2,1.18) both}}
+@keyframes brandLoad{from{opacity:.1;transform:rotate(-6deg) scale(.78)}}
+@keyframes tagLoad{from{opacity:0;transform:translateY(8px) rotate(-3deg)}}
+@media(prefers-reduced-motion:reduce){.loadTrack div{animation:none;transition:none}}
+</style>
+<div id="tip"></div><button id="motion" hidden></button><button id="motionBlur" hidden></button>
+<style>#tip{position:fixed;top:19%;left:50%;transform:translateX(-50%);background:#1a172bef;border:2px solid #ffe134;color:white;border-radius:16px;padding:8px 16px;opacity:0;pointer-events:none;transition:opacity .13s}#tip.show{opacity:1}</style>
+<style>
+#load{z-index:2000}
+#load span{letter-spacing:2px}
+#load #progress{font-weight:700;white-space:pre-wrap;line-height:1.6}
+#network{color:#a5deee;font-size:13px;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-top:2px}
+#credits{position:absolute;bottom:4vh;letter-spacing:2px;color:#afe3ee;text-underline-offset:4px;font-size:12px}
+#retry{background:#ffe13a;color:#092334;font:bold 16px system-ui;letter-spacing:1px;padding:10px 26px;border-radius:12px;border:2px solid #091827;cursor:pointer}
+#load.leaving{pointer-events:none;opacity:0;transition:opacity .23s ease-out}
+@media(max-height:490px){#load{gap:6px}#load b{font-size:59px}#load strong{font-size:12px;margin-bottom:6px;transform:rotate(-3deg) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){#load.leaving{transition:none}}
+</style>
+<script>
+document.getElementById("load").insertAdjacentHTML("beforeend",'<div id="network" aria-live="polite">正在连接 · V21</div><button id="retry" hidden>重新加载</button><a id="credits" href="./credits.txt" target="_blank" rel="noopener">素材与许可</a>')
+</script>
+
+<script>
+'use strict';
+const bundle=(()=>{
+ const entries=[{"k":"rifle","u":"models-rifle-02ff4c7b3e77.bin","h":"02ff4c7b3e770c05172799440e3ce1b6f96133ccec474668bdbae1ff5a5a9c5b","n":3654355},{"k":"streak","u":"audio-streak-274ffc3fdf7d.bin","h":"274ffc3fdf7d9ad45031324fd3eb25033cb375ef4e95fa5c0cdcf291d930845a","n":3038168},{"k":"hero","u":"models-hero-81665d1c9432.bin","h":"81665d1c9432e8497c5a3d898ded2a3ebd9c3457292ba4869eaff59aea1516ac","n":2006542},{"k":"arms","u":"models-arms-bc01ce95a15b.bin","h":"bc01ce95a15b10778ed14c111701a3bb9c50a6e1b90750ac9cf1989249e02ecb","n":1592555},{"k":"axe","u":"models-axe-e8519e09d1c1.bin","h":"e8519e09d1c109f8a12534727afc14d8be04c2f4b27cf3fa1ebca800dcd9c1e8","n":1195515},{"k":"combat","u":"audio-combat-62d67a4d7238.bin","h":"62d67a4d7238262e1ed829c84eaefafd3b6d4ffe36c8658b8bed7fc56c22b3df","n":1172027},{"k":"handling","u":"audio-handling-0e4dfa12add0.bin","h":"0e4dfa12add008df21c97f9f67d3bbd0f089798706cac959748c04994a06165d","n":918821},{"k":"axe-0","u":"textures-axe-0-d846f67ce429.webp","h":"d846f67ce429a237af53f22cf9935c9a50d4332833d2d69e85979cf7a0576099","n":785264},{"k":"axe-2","u":"textures-axe-2-4d43b70dd8a6.webp","h":"4d43b70dd8a6489670f2a59e0273ad583da4b91e814a2c0f8a8a311155343153","n":705056},{"k":"game","u":"js-game-d70f48368f20.bin","h":"d70f48368f20a2ef1e8eb1771df88982e5ad20fca3ba18fe4a54463a04d5dd5a","n":606703},{"k":"axe-1","u":"textures-axe-1-4e245fed5376.webp","h":"4e245fed537619bef1e75ddc2beb27a563aeb15b312b48d62e7834e60ede41c9","n":571674},{"k":"rifle-0","u":"textures-rifle-0-0649f6d2d25a.webp","h":"0649f6d2d25a79ecbd6a8535f37b2a078369410472f1a911fbb3c6ac38958717","n":518888},{"k":"blue-1","u":"textures-blue-1-97b0fce82abf.webp","h":"97b0fce82abfc96e213ead9c8e01ef130cde2d9df7739874774e8afc851ab54e","n":515980},{"k":"blue-0","u":"textures-blue-0-88114f18ff24.webp","h":"88114f18ff24c1cc961e6cbe7d90d7f19856b61f770bb26f7775327112883e98","n":490512},{"k":"arms-0","u":"textures-arms-0-6a0946bd49a3.webp","h":"6a0946bd49a3b2eae46de460cb56c21b89dc269f47390da9335ee677bc0477a8","n":490414},{"k":"rifle-1","u":"textures-rifle-1-2047b88a176d.webp","h":"2047b88a176d17ec894dcbff9993b75c79203c40fd7f5da3a5126cf039ae9c14","n":482640},{"k":"hero-0","u":"textures-hero-0-174eeb170b7c.webp","h":"174eeb170b7c4b1b274151613e424a2fd54ef07f6991c1b0fd5b8660845f8bf9","n":439894},{"k":"rifle-2","u":"textures-rifle-2-60d2fa6cb380.webp","h":"60d2fa6cb3807fdffcdada61a70f12c96dc1f787f4184bf8c916323f858a3092","n":301700},{"k":"hero-1","u":"textures-hero-1-58c0d2a20da3.webp","h":"58c0d2a20da375ddf21aea46ba6f8cfa3b3da6060f3e329491d50d642f4febe8","n":284680},{"k":"rifle-4","u":"textures-rifle-4-7d212107bfff.webp","h":"7d212107bfffe418fa502fc22dae2aca1ae602c3286202abf87e67c7fa9ffdac","n":196004},{"k":"three","u":"js-three-68a85e90d7dd.bin","h":"68a85e90d7dd1b25203966ffd9c1c7610dc8d8dd3986063f0ac820ce674ba7c7","n":167926},{"k":"rifle-5","u":"textures-rifle-5-60188f305c13.webp","h":"60188f305c130601f114085b2747f7f1d0855f669dff92fa01ae8676603889b2","n":141706},{"k":"hero-5","u":"textures-hero-5-401f2bd58187.webp","h":"401f2bd58187ef58eef6fda1049874c32bcd0d90becdafce62850e3a698a4651","n":117348},{"k":"fit","u":"models-fit-b901408cd5dd.bin","h":"b901408cd5ddcb3b66ff2d3c452b5811870308fae8d39317e8de186a5cc49b74","n":93869},{"k":"hero-2","u":"textures-hero-2-203fa3106b64.webp","h":"203fa3106b64f329000d98a9aedfb588dab66b3b826eac4a4ed424d31b501462","n":91776},{"k":"rifle-8","u":"textures-rifle-8-be1f11d56429.webp","h":"be1f11d564297b0dd7eedfb4e203ab3df9a022b681b283c0be9b9feb5daa9a0f","n":87732},{"k":"hero-4","u":"textures-hero-4-97532c6823d8.webp","h":"97532c6823d84d3267d6c7e4188389249ca3127172a0e7f85dca6439121ffeff","n":50720},{"k":"rifle-9","u":"textures-rifle-9-911848ab6df4.webp","h":"911848ab6df4e8f9b0fede2aa40563f42e7a17c94a4a7a3a637ec6236b01c03d","n":45416},{"k":"axe-3","u":"textures-axe-3-a210f3d67f93.webp","h":"a210f3d67f93635a180d73403d71515b3cb7fadafab3c4175e5155ee420d3b42","n":32714},{"k":"rifle-7","u":"textures-rifle-7-0c57d4f741d1.webp","h":"0c57d4f741d1b1020135b7bd420fb81fb19d0bfd9ed5c51a1d5f7297168ec160","n":29660},{"k":"rifle-10","u":"textures-rifle-10-3bf0d75be299.webp","h":"3bf0d75be299ed5fc4ea6bd1c7fcc6be6e2130f8f334b26a0d69074f0865c3c3","n":27752},{"k":"rifle-6","u":"textures-rifle-6-f4185dbb341d.webp","h":"f4185dbb341df30abbc317e03a52acc0b5dc46cccf0148e2d3e71b9efab0c61e","n":25452},{"k":"rifle-3","u":"textures-rifle-3-358420ed2ac7.webp","h":"358420ed2ac76d488c074637e94d6fe182a7cee98559e87591e9a3834a6acc6d","n":17700},{"k":"rifle-11","u":"textures-rifle-11-21a9089e7028.webp","h":"21a9089e7028361146d32cfe57bc1aec4616c1b828e8ad888bf18b3484e10659","n":13952},{"k":"rifle-13","u":"textures-rifle-13-8755e328f2db.webp","h":"8755e328f2dbf38267fca23821dc1dfc5d8dfadca4aa0cd4e63fb3cd1da53688","n":12012},{"k":"rifle-12","u":"textures-rifle-12-9e502d3376c5.webp","h":"9e502d3376c53e8c40901f7a938d1f02584ad42e3d0b7ec10d7e37a70e0a7a8e","n":5708}],total=entries.reduce((n,t)=>n+t.n,0),bank=new Map(),urls=new Map()
+ const get=id=>document.getElementById(id),bar=get('load'),line=get('progress'),net=get('network')
+ let cache,completed=0,stored=0,downloaded=0,failed=false,scheduled=false,phase='fetch'
+ const mb=n=>(n/1000000).toFixed(1)
+ const key='deck-v21:'+new URL('./',location.href).pathname
+ const base=new URL('./',location.href)
+ const source=t=>new URL(t.u,base).href
+ const draw=(label,p)=>{bar.style.setProperty('--progress',p+'%');line.textContent=label+'　'+Math.floor(p)+'%'}
+ function tick(){
+  if(scheduled||failed||phase!=='fetch')return
+  scheduled=true;requestAnimationFrame(()=>{
+   scheduled=false;if(failed||phase!=='fetch')return
+   const n=entries.reduce((s,t)=>s+(t.bytes||0),0)
+   draw(stored&&downloaded===0?'正在读取本地资源':'正在载入云港大厦',n/total*89)
+   net.textContent=mb(n)+' / '+mb(total)+' MB'+(stored?'　·　已复用 '+mb(stored)+' MB':'')
+  })
+ }
+ function fail(message){
+  if(failed||phase==='done')return
+  failed=true;phase='error';line.textContent=message
+  net.textContent='已完成的资源会优先从缓存恢复'
+  get('retry').hidden=false
+  get('retry').onclick=()=>location.reload()
+ }
+ async function verify(t,b){
+  if(b.byteLength!==t.n)return false
+  if(!crypto.subtle)return true
+  const digest=await crypto.subtle.digest('SHA-256',b)
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')===t.h
+ }
+ async function fetchBytes(t){
+  const address=source(t)
+  if(cache)try{
+   const res=await cache.match(address)
+   if(res){
+    const b=await res.arrayBuffer()
+    if(await verify(t,b)){t.bytes=t.n;stored+=t.n;tick();return b}
+    await cache.delete(address)
+   }
+  }catch{}
+  for(let trial=0;trial<3;trial++){
+   if(failed)throw Error('cancelled')
+   let timer
+   try{
+    const ctrl=new AbortController(),arm=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),24000)}
+    arm()
+    const r=await fetch(address,{signal:ctrl.signal,cache:trial?'reload':'default'})
+    if(!r.ok)throw Error('HTTP '+r.status)
+    const reader=r.body.getReader(),b=new Uint8Array(t.n)
+    t.bytes=0
+    while(true){
+     const {value,done}=await reader.read();if(done)break
+     arm();b.set(value,t.bytes);t.bytes+=value.length;tick()
+    }
+    if(t.bytes!==t.n||!await verify(t,b))throw Error('incomplete file')
+    downloaded+=b.byteLength
+    if(cache)cache.put(address,new Response(b)).catch(()=>{})
+    return b.buffer
+   }catch(e){
+    t.bytes=0
+    if(trial===2)throw Error(t.u+' '+e.message)
+    await new Promise(ok=>setTimeout(ok,450*(trial+1)))
+   }finally{clearTimeout(timer)}
+  }
+ }
+ async function load(t){
+  const bytes=await fetchBytes(t)
+  if(t.u.endsWith('.webp')){
+   urls.set(t.k,URL.createObjectURL(new Blob([bytes],{type:'image/webp'})))
+  }else{
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+   bank.set(t.k,await new Response(stream).arrayBuffer())
+  }
+  completed++
+ }
+ function script(k){
+  return new Promise((resolve,reject)=>{
+   const elem=document.createElement('script'),u=URL.createObjectURL(new Blob([bank.get(k)],{type:'text/javascript'}))
+   const clean=()=>{URL.revokeObjectURL(u);bank.delete(k);elem.remove()}
+   elem.src=u;elem.onload=()=>{clean();resolve()};elem.onerror=()=>{clean();reject(Error(k))}
+   document.head.appendChild(elem)
+  })
+ }
+ function startError(e){
+  console.error(e.error||e.message)
+  fail('启动失败，请检查浏览器图形加速')
+ }
+ async function boot(){
+  if(location.protocol==='file:'){fail('请通过网站打开，或使用 V21 单文件离线版');return}
+  if(!window.DecompressionStream){fail('请使用较新版本的 Edge、Chrome 或 Safari');return}
+  try{cache=await caches.open(key)}catch{}
+  try{
+   let next=0
+   await Promise.all(Array.from({length:6},async()=>{while(!failed&&next<entries.length)await load(entries[next++])}))
+   if(failed)return
+   phase='start';draw('正在准备光影和模型',90)
+   net.textContent='资源就绪　·　'+mb(total)+' MB'
+   addEventListener('error',startError)
+   await script('three')
+   if(!failed)await script('game')
+  }catch(e){if(!failed)console.warn(e.message);fail('载入中断，请检查网络并重试')}
+ }
+ queueMicrotask(boot)
+ return {
+  take:k=>bank.get(k),url:k=>urls.get(k),sound:(k,o,n)=>new Uint8Array(bank.get(k),o,n),
+  stage(p){if(!failed&&phase==='start')draw('正在准备光影和模型',90+p*9)},
+  fail,get failed(){return failed},
+  stats(){return {downloaded,stored,completed,total,phase}},
+  done(){
+   phase='done';removeEventListener('error',startError);draw('准备就绪',100)
+   performance.mark('deck-ready')
+   bank.clear();urls.forEach(u=>URL.revokeObjectURL(u));urls.clear()
+   bar.classList.add('leaving');setTimeout(()=>bar.remove(),270)
+   if(cache){
+    const live=new Set(entries.map(source))
+    cache.keys().then(items=>Promise.all(items.map(t=>!live.has(t.url)&&cache.delete(t)))).catch(()=>{})
+   }
+  }
+ }
+})()
+
+</script></html>

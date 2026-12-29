@@ -1,0 +1,66 @@
+甲板突击 · DECK ASSAULT / V21
+
+动作及声音来源
+
+
+命中和受击由 OpenAI Sound 生成的机械瞬态与护甲撞击拟音经过分层、调速、滤波和混音制成。未使用其他游戏的原声音频。大厅角色和地图画面由游戏引擎直接渲染。
+
+后仰使用 CMU 90_18 的失衡和落地动作。侧倒使用该动作的重心变化，结合 CMU 140_03 和 140_04 两段从侧卧起身素材开头的侧卧姿态，在运行时做侧向混合及关节接地处理。左右倒地是复合动作，未使用两条完整的侧倒动捕。
+
+前扑来自 [Kevin Iglesias 的 Human Soldier Animations FREE](https://kevdev.itch.io/human-soldier-animations-free) 中的 Death01。将同一包的 Run01_Forward 与 WeaponHold_AssaultRifle01 持枪上身动作合成，以原有 CMU 09_01 冲刺的步相同步躯干和双腕，结合已有 Rokoko 持枪层、双手 IK 和武器握点。该包为现成骨骼动画，作者未注明是否来自真人动捕。使用时遵守随包授权，不单独分发原始素材。
+
+已有角色动作经过 Blender 重定向及 GLB 导出。切枪、拉栓和声音来自本项目已有资产。
+
+滑铲沿用 V8 的处理方法。使用 CMU 144_11、144_17 的左右弓步负重和蹬伸，以及 128_04 跑动下潜时的躯干动作。使用 Bruce Hahne 转换的 BVH，在 Blender 4.5 中重定向到先锋角色，导出 GLB。游戏按冲刺步态选择领步腿，调整时间、前脚伸距、后脚支撑、分层持枪和起身过渡，位移由原有滑行规则控制。
+
+蹲下沿用 CMU 22_14，蹲行和倒退沿用 136_09、136_11，短斧沿用 02_07、02_09。其余持枪和移动沿用已有 Rokoko、CMU 动作库。
+
+
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+
+[CMU 数据库](https://mocap.cs.cmu.edu/) · [BVH 镜像](https://github.com/una-dinosauria/cmu-mocap) · [Rokoko](https://www.rokoko.com/resources/rokoko-mocap-11-free-gun-animations)
+
+Announcer Pack - Warlord, VoiceBosch (SoundBiterSFX), CC BY 4.0
+https://freesound.org/people/SoundBiterSFX/sounds/730465/
+https://creativecommons.org/licenses/by/4.0/
+Excerpts trimmed, levelled and mixed with new sound effects.
+Impact Sounds by Kenney, CC0. https://kenney.nl/assets/impact-sounds
+K01-K05: Deck Assault stereo mixes using VCSL by Versilian Studios LLC, CC0. https://github.com/sgossner/VCSL
+以下素材来自 Freesound。沿用 V3 对录音所做的截取、变速变调、均衡和分层混音。分发本版、视频或独立换弹声音时请保留相应署名、许可链接和改动说明。
+
+- DrinkingWindGames · [AR15 Ejecting an Empty Magazine 1](https://freesound.org/people/DrinkingWindGames/sounds/678868/) 和 [AR15 Inserting an Empty Magazine 1](https://freesound.org/people/DrinkingWindGames/sounds/678872/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- qubodup · [Assault Rifle Reload](https://freesound.org/people/qubodup/sounds/815879/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- V17 从本项目现有的三组枪声和卡扣、枪机机械拟音重新剪辑混音。保留 V16 的原创挂机及复进采样。音色参考 [HOG 的 R-301 实射片段，00:34](https://www.youtube.com/watch?v=pd6y4J12XvE&t=34s)，未使用参考视频音轨。
+- 枪声、手套和衣物拟音沿用 V2 的 OpenAI Sound 素材。未使用《使命召唤》游戏原声或动画文件。
+
+
+
+ Edited CC0 recordings • offline PCM 44100 Hz
+Carl Gustav M45, The Free Firearm Sound Library. Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney
+https://opengameart.org/content/the-free-firearm-sound-library
+M45 near + mid excerpts via https://github.com/yegors/hard-lines/tree/main/public/audio
+Gun reload sounds by SpringySpringo (assaultriflereload1.wav)
+https://opengameart.org/content/gun-reload-sounds
+
+Three.js
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
